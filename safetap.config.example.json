@@ -1,0 +1,7 @@
+{
+  "allowApps": ["com.android.settings"],
+  "model": "anthropic",
+  "maxSteps": 25,
+  "extraRiskWords": [],
+  "runsDir": "runs"
+}
