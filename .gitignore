@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Local run logs and screenshots
+runs/
+
+# Local credentials / config
+.env
+.env.*
+!.env.example
+safetap.config.json
+
+# Local agent and tooling folders
+.claude/
+graphify-out/
+
+# Editors
+.idea/
+.vscode/
+
+# OS
+.DS_Store
