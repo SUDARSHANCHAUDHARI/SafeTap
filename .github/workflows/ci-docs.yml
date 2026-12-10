@@ -1,0 +1,37 @@
+name: CI (docs only)
+
+# Companion to ci.yml. That workflow uses paths-ignore to avoid spending minutes on
+# documentation changes, but a skipped run reports no check at all, so a required status
+# check would never be satisfied on a markdown-only pull request.
+#
+# This workflow triggers on exactly the paths ci.yml ignores and declares a job with the
+# SAME name, so the required check always reports. It runs no build: there is nothing to
+# verify in a prose change, and the point is to report, not to work.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.md"
+      - "docs/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "**.md"
+      - "docs/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: typecheck · test · audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Documentation-only change
+        run: echo "Documentation-only change - no code to typecheck, test or audit."
