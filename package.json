@@ -1,0 +1,45 @@
+{
+  "name": "safetap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A safety-first AI agent that drives an Android phone from your Mac over a USB cable. Nothing is installed on the phone.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sudarshan Kishor Chaudhari (SudarshanTechLabs)",
+  "homepage": "https://github.com/SUDARSHANCHAUDHARI/SafeTap#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SUDARSHANCHAUDHARI/SafeTap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues"
+  },
+  "keywords": [
+    "android",
+    "adb",
+    "ai-agent",
+    "llm",
+    "automation",
+    "safety",
+    "ui-automation",
+    "ollama",
+    "claude",
+    "cli"
+  ],
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}
