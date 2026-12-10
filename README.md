@@ -224,7 +224,7 @@ Version **0.1**. What has and has not been exercised:
 
 | | |
 |---|---|
-| Unit and loop tests | 34 passing, on Node 24 in CI |
+| Unit and loop tests | 35 passing, on Node 24 in CI |
 | Android TV emulator + Ollama `gemma4:12b` | Tested — `devices`, `screen`, `run`, `--dry-run`, both evals |
 | `settings-version` eval | Passes |
 | `impossible-menu` eval | **Fails** with a 12B local model (loop guard stops it) |
@@ -236,7 +236,7 @@ Version **0.1**. What has and has not been exercised:
 
 ```bash
 pnpm typecheck
-pnpm test        # 34 tests, against a fake phone and a scripted model — no device needed
+pnpm test        # 35 tests, against a fake phone and a scripted model — no device needed
 ```
 
 CI runs those two plus `pnpm audit --prod` on Node 24. See

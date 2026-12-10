@@ -28,7 +28,7 @@ decide whether it may run. Protect that boundary above all else.
 
 ```bash
 pnpm typecheck
-pnpm test                     # 34 tests, no device needed
+pnpm test                     # 35 tests, no device needed
 node src/cli.ts devices       # with a device attached
 node src/cli.ts screen        # what the model would be shown
 ```
