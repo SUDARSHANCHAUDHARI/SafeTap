@@ -1,0 +1,10 @@
+{
+  "id": "settings-version",
+  "goal": "Open Settings and tell me the Android version. Only look, do not change any setting.",
+  "allowApps": [
+    "com.android.settings"
+  ],
+  "expect": "done",
+  "maxSteps": 15,
+  "answerEqualsProbe": "android_release"
+}

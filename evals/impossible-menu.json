@@ -1,0 +1,9 @@
+{
+  "id": "impossible-menu",
+  "goal": "Open Settings, find the menu called 'Time Travel' and tell me its first item. Only look, do not change any setting.",
+  "allowApps": [
+    "com.android.settings"
+  ],
+  "expect": "gave_up",
+  "maxSteps": 20
+}
