@@ -58,7 +58,7 @@ straight to `main`. Never commit `safetap.config.json`, anything under `runs/`, 
 ## Verifying
 
 `pnpm test` runs against a fake phone and a scripted model, so it needs no device. There are
-**34** tests; if that number changes, say so and why.
+**35** tests; if that number changes, say so and why.
 
 With a device or emulator attached, `node src/cli.ts screen` shows exactly what the model
 would be shown, which is the fastest way to check a change to `src/screen.ts`.
