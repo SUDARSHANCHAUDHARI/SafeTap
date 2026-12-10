@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/SUDARSHANCHAUDHARI/SafeTap#readme
+    about: Read the README and docs/DESIGN.md before filing.
+  - name: Report a security vulnerability
+    url: https://github.com/SUDARSHANCHAUDHARI/SafeTap/security/advisories/new
+    about: Private vulnerability reporting. Never file a security issue publicly.

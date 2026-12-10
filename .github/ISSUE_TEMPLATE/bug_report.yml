@@ -1,0 +1,54 @@
+name: Bug report
+description: Something SafeTap did on a device, or a broken documented flow
+labels: ["bug", "needs-info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If this is a safety problem — SafeTap acted without asking, or asked and acted anyway —
+        say so in the title. If it is a security vulnerability, do not file here: see
+        [SECURITY.md](https://github.com/SUDARSHANCHAUDHARI/SafeTap/blob/main/SECURITY.md).
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command
+      description: The full `node src/cli.ts ...` command, including every `--allow`.
+      render: bash
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and model id
+      description: e.g. ollama / gemma4:12b, or anthropic / claude-opus-5-5.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Phone or emulator, Android version, and whether it is a TV device.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: What you expected, and what happened — including the final status and reason.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Relevant lines from steps.jsonl
+      description: >
+        From the run folder printed as `Log:`. Masking is best-effort, so please check for
+        anything real before pasting.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Node version
+      description: Output of `node --version`.
+    validations:
+      required: true
