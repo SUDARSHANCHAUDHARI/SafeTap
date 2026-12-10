@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest a change to SafeTap
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the **Don't** list in [docs/DESIGN.md](https://github.com/SUDARSHANCHAUDHARI/SafeTap/blob/main/docs/DESIGN.md) first.
+        Several obvious-looking features are deliberately absent — shell access, an
+        autonomous mode that skips the approval gate, wireless debugging, stored PINs,
+        automatic SMS codes. Those are settled decisions, not gaps.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task or situation, not the implementation you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should SafeTap do instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Does this touch the safety gate?
+      description: >
+        Anything that adds a tool, or changes when SafeTap asks, refuses or stops, does.
+      options:
+        - "No — it does not change what SafeTap is allowed to do"
+        - "Yes — it adds a tool or changes when SafeTap asks, refuses or stops"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: safety_detail
+    attributes:
+      label: If yes, what still stops?
+      description: >
+        A loosened rule needs to say what remains refused, and would need a test proving it.
