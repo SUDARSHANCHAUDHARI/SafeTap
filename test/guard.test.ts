@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkAction, checkScreen, Progress, riskOf } from "../src/guard.ts";
+import { checkAction, checkScreen, HOME_ALLOWED, Progress, riskOf } from "../src/guard.ts";
+import type { Action } from "../src/types.ts";
 import { buildScreen } from "../src/screen.ts";
 import { filler, uiXml } from "./dump.ts";
 
@@ -42,6 +43,43 @@ test("guard: screen hand-over and app allow list", () => {
   assert.equal(checkAction({ type: "tap", ref: "@e1" }, home, CTX).decision, "reject");
   assert.equal(checkAction({ type: "open_app", package: "com.android.settings" }, home, CTX).decision, "allow");
   assert.equal(checkAction({ type: "open_app", package: "com.bank.app" }, home, CTX).decision, "reject");
+});
+
+test("guard: the home-screen refusal lists exactly the actions allowed there", () => {
+  const home = buildScreen(uiXml("com.android.launcher3", filler("Icon")));
+  const listed: string[] = checkAction({ type: "tap", ref: "@e1" }, home, CTX)
+    .reason.replace(/^.*: /, "")
+    .replace(/\.$/, "")
+    .split(", ");
+  // Copy, so deepEqual's `asserts` signature does not narrow `listed` to the literal union.
+  assert.deepEqual([...listed], [...HOME_ALLOWED], "the message must name every entry of HOME_ALLOWED");
+
+  // Every listed action really is allowed on the home screen.
+  const onHome: Action[] = [
+    { type: "open_app", package: "com.android.settings" },
+    { type: "back" },
+    { type: "home" },
+    { type: "wait", seconds: 1 },
+    { type: "finish", answer: "done" },
+    { type: "give_up", reason: "stuck" },
+  ];
+  assert.deepEqual(onHome.map((a) => String(a.type)), [...HOME_ALLOWED], "this list must cover HOME_ALLOWED");
+  for (const a of onHome) {
+    assert.equal(checkAction(a, home, CTX).decision, "allow", `${a.type} should be allowed on the home screen`);
+  }
+
+  // And nothing it leaves out is allowed there.
+  const notOnHome: Action[] = [
+    { type: "tap", ref: "@e1" },
+    { type: "tap_point", x: 10, y: 10, target: "Icon" },
+    { type: "swipe", direction: "down" },
+    { type: "type_text", ref: "@e1", text: "hi" },
+    { type: "enter" },
+  ];
+  for (const a of notOnHome) {
+    assert.equal(checkAction(a, home, CTX).decision, "reject", `${a.type} should be refused on the home screen`);
+    assert.ok(!listed.includes(a.type), `the message must not name ${a.type}`);
+  }
 });
 
 test("guard: Enter asks outside a search box, allowed inside one", () => {

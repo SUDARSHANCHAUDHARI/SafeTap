@@ -5,6 +5,18 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The home-screen refusal message named only `open_app`, `back` and `finish`, while the gate
+  in fact also permits `home`, `wait`, `give_up` and `finish` there. A model refused on the
+  home screen was being told three of its six real options, which pushed it towards the
+  looping behaviour the `impossible-menu` eval shows. The list now lives in one exported
+  constant, and a test asserts the message names exactly the actions the gate allows — in both
+  directions, so neither an omission nor a stale extra can return
+  ([#21](https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues/21)).
+
 ## [0.1.0] — 2026-12-10
 
 First release. An AI agent that drives an Android device from a Mac over a USB cable with
@@ -56,10 +68,9 @@ run.
 - Never tested against a physical USB phone. All results come from an Android TV emulator.
 - The Claude provider has never made a live call. Its request shape typechecks against the
   pinned SDK, and nothing more than that has been established.
-- The home-screen refusal message lists only `open_app`, `back` and `finish`, while `give_up`
-  and `wait` are also permitted there — see [#21](https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues/21).
 - `adb input text` types ASCII only; other text is refused and reported back to the model.
 - Risk-word lists are English only. Extend them with `extraRiskWords`.
 - Redaction in run logs is best-effort pattern matching, not a guarantee.
 
+[Unreleased]: https://github.com/SUDARSHANCHAUDHARI/SafeTap/compare/v0.1.0...main
 [0.1.0]: https://github.com/SUDARSHANCHAUDHARI/SafeTap/releases/tag/v0.1.0
