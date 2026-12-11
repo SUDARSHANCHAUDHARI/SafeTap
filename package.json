@@ -1,6 +1,6 @@
 {
   "name": "safetap",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A safety-first AI agent that drives an Android phone from your Mac over a USB cable. Nothing is installed on the phone.",
   "type": "module",

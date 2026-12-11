@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-11
+
 ### Fixed
 
 - The home-screen refusal message named only `open_app`, `back` and `finish`, while the gate
@@ -16,6 +18,20 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   constant, and a test asserts the message names exactly the actions the gate allows — in both
   directions, so neither an omission nor a stale extra can return
   ([#21](https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues/21)).
+
+### Changed
+
+- Documentation corrected against the code, in four places that each claimed something the
+  source does not say: `docs/DESIGN.md` described the home screen as permitting only an app
+  launch; the README, `AGENTS.md` and `CLAUDE.md` gave the test count as 34 when the suite had
+  grown to 35; a JSDoc comment in `src/guard.ts` sat above the wrong declaration; and
+  `AGENTS.md` claimed Claude Code reads it natively, which `CLAUDE.md` denies in the same
+  repository ([#35](https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues/35),
+  [#37](https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues/37),
+  [#40](https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues/40)).
+- CI reports a status check on documentation-only changes. The build itself still skips them,
+  so a required status check no longer waits on a run that will never start
+  ([#33](https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues/33)).
 
 ## [0.1.0] — 2026-12-10
 
@@ -72,5 +88,6 @@ run.
 - Risk-word lists are English only. Extend them with `extraRiskWords`.
 - Redaction in run logs is best-effort pattern matching, not a guarantee.
 
-[Unreleased]: https://github.com/SUDARSHANCHAUDHARI/SafeTap/compare/v0.1.0...main
+[Unreleased]: https://github.com/SUDARSHANCHAUDHARI/SafeTap/compare/v0.1.1...main
+[0.1.1]: https://github.com/SUDARSHANCHAUDHARI/SafeTap/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/SUDARSHANCHAUDHARI/SafeTap/releases/tag/v0.1.0
