@@ -42,7 +42,7 @@ Safety gate (code, not the model)
 - Ask before Enter outside a search box.
 - One approval covers one action. Nothing is "approved for the whole task".
 - No terminal to ask on means no.
-- On the home screen the agent may only open an allowed app.
+- On the home screen the agent may only open an allowed app, go `back`, go `home`, `wait`, `finish` or `give_up`. Tapping, swiping, typing and Enter are refused there, and the refusal names every action that is allowed (`HOME_ALLOWED` in `src/guard.ts`).
 
 Records
 - `runs/<time>/steps.jsonl` and `result.json`, with keys, card numbers and codes masked.

@@ -102,7 +102,6 @@ function pointVerdict(x: number, y: number, target: string, screen: Screen, ctx:
   return { decision: "allow", reason: "" };
 }
 
-/** Checks on one proposed action against the current screen. */
 /**
  * The actions the home screen permits, in the order the refusal message lists them.
  * `open_app` is still checked against the allowed list; the rest always pass.
@@ -110,6 +109,7 @@ function pointVerdict(x: number, y: number, target: string, screen: Screen, ctx:
  */
 export const HOME_ALLOWED = ["open_app", "back", "home", "wait", "finish", "give_up"] as const;
 
+/** Checks one proposed action against the current screen. */
 export function checkAction(action: Action, screen: Screen, ctx: GuardContext): Verdict {
   const onHome = screen.pkg === ctx.homePackage;
   switch (action.type) {
