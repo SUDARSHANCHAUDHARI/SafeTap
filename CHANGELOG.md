@@ -10,7 +10,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - The home-screen refusal message named only `open_app`, `back` and `finish`, while the gate
-  in fact also permits `home`, `wait`, `give_up` and `finish` there. A model refused on the
+  in fact also permits `home`, `wait` and `give_up` there. A model refused on the
   home screen was being told three of its six real options, which pushed it towards the
   looping behaviour the `impossible-menu` eval shows. The list now lives in one exported
   constant, and a test asserts the message names exactly the actions the gate allows — in both
