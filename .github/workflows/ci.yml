@@ -1,16 +1,22 @@
 name: CI
 
+# One workflow, one job, no path filters, so exactly one check run ever reports under this
+# job's name. The job always starts; it decides inside whether there is code to build.
+#
+# Why not paths-ignore: a run skipped by a path filter reports no check at all, so a required
+# status check on a documentation-only pull request waits for something that never arrives.
+# A second workflow on the inverse paths fixed that, but a pull request touching code AND
+# documentation satisfied both filters and reported this job's name twice, once from a stub
+# that does no work. See issue #39.
+#
+# The scope step fails closed: unless it can prove that every changed file is documentation,
+# the full build runs.
+
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
   pull_request:
     branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
 
 permissions:
   contents: read
@@ -29,24 +35,56 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Decide whether any code changed
+        id: scope
+        env:
+          # The commit this change is measured against. Empty or unknown means build.
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -u
+          code=yes
+          changed=""
+          if [ -n "${BASE_SHA}" ] && git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            changed="$(git diff --name-only "${BASE_SHA}" HEAD)"
+            non_docs="$(printf '%s\n' "${changed}" | grep -vE '(\.md$|^docs/)' || true)"
+            if [ -n "${changed}" ] && [ -z "${non_docs}" ]; then
+              code=no
+            fi
+          fi
+          echo "Files changed since ${BASE_SHA:-an unknown base}"
+          printf '%s\n' "${changed:-(could not be determined - building anyway)}"
+          echo "Code changed - ${code}"
+          echo "code=${code}" >> "${GITHUB_OUTPUT}"
 
       - name: Setup pnpm
+        if: steps.scope.outputs.code == 'yes'
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node 24
+        if: steps.scope.outputs.code == 'yes'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install dependencies
+        if: steps.scope.outputs.code == 'yes'
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
+        if: steps.scope.outputs.code == 'yes'
         run: pnpm typecheck
 
       - name: Test
+        if: steps.scope.outputs.code == 'yes'
         run: pnpm test
 
       - name: Audit production dependencies
+        if: steps.scope.outputs.code == 'yes'
         run: pnpm audit --prod
+
+      - name: Documentation-only change
+        if: steps.scope.outputs.code == 'no'
+        run: echo "Only documentation changed - nothing to typecheck, test or audit."
