@@ -7,6 +7,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- CI is one workflow again. The previous pair — a build that ignored documentation paths and a
+  companion that reported a check for them — meant a pull request touching both code and
+  documentation reported the same required check name twice, once from a job that did no work.
+  The single workflow decides inside the job whether anything needs building, and fails closed:
+  unless every changed file is documentation, the full build runs
+  ([#39](https://github.com/SUDARSHANCHAUDHARI/SafeTap/issues/39)).
+
 ## [0.1.1] — 2026-12-11
 
 ### Fixed
