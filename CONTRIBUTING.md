@@ -26,6 +26,11 @@ pnpm test
 `pnpm test` uses the built-in Node test runner against a fake phone and a scripted model, so
 it needs no device. CI runs the same two commands plus `pnpm audit --prod` on Node 24.
 
+Nothing goes straight to `main` — every change needs a pull request, and two checks must pass
+before it can merge: `typecheck · test · audit`, and CodeQL as `Analyze (javascript-typescript)`.
+A pull request that changes only documentation still reports the first check, but skips the build
+itself, so prose costs nobody a full run.
+
 You do not need a device to work on most of this. With one attached you can also run:
 
 ```bash
