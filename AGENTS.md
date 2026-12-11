@@ -1,7 +1,8 @@
 # AGENTS.md
 
-Guidance for AI coding agents working on **SafeTap**. Claude Code and Codex both read this
-file natively.
+Guidance for AI coding agents working on **SafeTap**. Codex reads this file natively. Claude
+Code does not load it on its own; it reaches it through [CLAUDE.md](CLAUDE.md), which points
+here.
 
 Stack: Node ≥ 23.6 running TypeScript directly (no build step), pnpm, the built-in Node test
 runner. Checks: `pnpm typecheck` and `pnpm test`.
